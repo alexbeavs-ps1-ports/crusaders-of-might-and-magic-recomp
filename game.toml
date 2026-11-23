@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Crusaders of Might and Magic"
+id = "SLES-02582"
+players = 1
+exe = "disc/SLES_025.82"
+disc = "disc/Crusaders of Might and Magic (Europe).cue"
+discs = ["disc/Crusaders of Might and Magic (Europe).cue"]
+disc_serials = ["SLES-02582"]
+load_address = "0x80010000"
+entry_pc = "0x800A59C4"
+text_size = "0x000C4000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Crusaders of Might and Magic (Europe).bin"
+cue_name = "Crusaders of Might and Magic (Europe).cue"
+boot_exe = "SLES_025.82"
+known_sizes = [666639120]
+known_md5 = [
+  "4e9b1eacf877ec9e53bc0b672070f9bc",
+]
+known_sha1 = [
+  "41d5d5fcbcd7d4da38c63b9801955858a5e29a34",
+]
+known_crc32 = [
+  "2a87280d",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Crusaders of Might and Magic Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "b2d941af6e474e1deacb55a907e65fca1472c748dab3c3e9606de046be6f2c8d"
